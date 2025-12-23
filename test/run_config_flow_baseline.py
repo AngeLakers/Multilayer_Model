@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE))
 
 # Import your existing glue layer
 from Builder_config import build_from_config, load_json  # type: ignore
+from multilayer_smatrix import compute_RTA
 
 
 
@@ -114,10 +115,11 @@ def main():
     ZL_port = _Z_from_cfg(cfg, left_med) if left_med else 1.0
     ZR_port = _Z_from_cfg(cfg, right_med) if right_med else 1.0
 
-    R = np.abs(S11) ** 2
-    T = np.abs(S21) ** 2 * (np.real(ZL_port) / np.real(ZR_port))
-    A = 1.0 - R - T
+
+
+    R, T, A = compute_RTA(S11, S21, ZL_port, ZR_port)
     A = np.clip(A, 0.0, None)
+
     balance_err = np.max(np.abs(1.0 - (R + T + A)))
 
     # Baseline normalization

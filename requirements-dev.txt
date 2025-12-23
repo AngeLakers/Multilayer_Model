@@ -1,0 +1,10 @@
+# Multilayer_Model - Development Dependencies (includes plotting)
+# Requires: Python >= 3.12
+# Install: pip install -r requirements-dev.txt
+
+python_requires>=3.12
+
+numpy>=1.26
+pytest>=7.4
+matplotlib>=3.8
+

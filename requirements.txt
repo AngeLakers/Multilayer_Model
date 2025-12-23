@@ -1,0 +1,8 @@
+# Multilayer_Model - Minimal Runtime Dependencies
+# Requires: Python >= 3.12
+# Install: pip install -r requirements.txt
+
+python_requires>=3.12
+
+numpy>=1.26
+pytest>=7.4
