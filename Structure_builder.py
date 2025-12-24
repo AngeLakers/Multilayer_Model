@@ -14,7 +14,7 @@ Drop this file next to your current modules and import in tests/scripts:
 Author: you
 """
 from __future__ import annotations
-from typing import List, Tuple, Optional, Callable, Sequence
+from typing import List, Tuple, Optional, Callable
 import numpy as np
 
 # --- import *existing* blocks from your repo ---
@@ -185,27 +185,6 @@ def db_cm_MHzn_to_Np_m(alpha_db_per_cm_per_MHzn: float, n: float, f0_MHz: float)
     return alpha_db_per_cm_per_MHzn * conv * (f0_MHz ** n)
 
 
-# -------------------- example (remove in production) --------------------
-if __name__ == "__main__":
-    f = np.arange(0.1e6, 3.0e6+1e3, 1e3)
-    w = 2*np.pi*f
-
-    # impedances (examples)
-    Z_water = 1000.0 * 1480.0
-    Z_rubber = 1100.0 * 1600.0
-    Z_metal  = 2780.0 * 6320.0
-
-    sb = StructureBuilder(w)
-    sb.add_interface(Z_water, Z_rubber)
-    sb.add_layer(c_p=1600.0, d=1e-3, causal=False)
-    sb.add_adhesive_auto(Z_rubber, Z_metal,
-                         thickness=80e-6, rho=1200.0,
-                         E_storage=2.0e9, tan_delta=0.08,
-                         c_p=2000.0,
-                         alpha0=db_cm_MHzn_to_Np_m(0.5, 1.2, 1.0), n=1.2, f0_Hz=1.0e6,
-                         kd_thresh=0.1)
-    sb.add_layer(c_p=6320.0, d=1e-3, causal=False)
-
-    S_tot = sb.build()
-    Gamma_in = sb.gamma_in(S_tot)
-    print("Gamma_in shape:", Gamma_in.shape)
+# NOTE:
+# Example usage has been moved to `test/example_structure_builder_usage.py`
+# so this module stays import-safe and only exposes reusable APIs.

@@ -17,6 +17,7 @@ from Structure_builder import StructureBuilder
 from multilayer_smatrix import compute_RTA
 
 
+
 def test_energy_conservation_lossless_uniform_plate():
     # 1) Physical parameters
     rho_air = 1.2
@@ -38,10 +39,10 @@ def test_energy_conservation_lossless_uniform_plate():
     sb.add_interface(Z_air, Z_steel)
     sb.add_layer(c_p=cL_steel, d=d, causal=False)
     sb.add_interface(Z_steel, Z_air)
-    S11, S12, S21, S22 = sb.build()
+    S_tot = sb.build()
 
-    # 4) Compute R/T/A using (S11, S21, ZL, ZR) signature (L=R=air)
-    R, T, A = compute_RTA(S11, S21, Z_air, Z_air)
+    # 4) Compute R/T/A using repo signature: compute_RTA(S_tot, ZL, ZR)
+    R, T, A = compute_RTA(S_tot, Z_air, Z_air)
     energy_residual = R + T + A - 1.0
 
     max_resid = np.max(np.abs(energy_residual))
@@ -54,4 +55,3 @@ def test_energy_conservation_lossless_uniform_plate():
 
     assert max_resid < 1e-3, "Energy conservation broken in lossless case"
     assert max_A < 1e-4, "Absorption A should be ~0 in lossless case"
-

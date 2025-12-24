@@ -45,10 +45,7 @@ def _Z(media: Dict[str, Any], name: str) -> float:
     m = media[name]
     return float(m['rho']) * float(m['c_p'])
 
-# 取介质阻抗
-def medium_impedance(cfg, name):
-    m = cfg["media"][name]
-    return float(m["rho"]) * float(m["c_p"])
+
 
 # 解析端口介质（左端 = 第一个 interface.left；右端 = halfspace.medium；没有 halfspace 就取最后一个 interface.right）
 def resolve_ports(cfg):
