@@ -85,7 +85,7 @@ class StructureBuilder:
             blk = S_layer(self.omega, c_p, d, (0.0 if alpha_np_per_m is None else alpha_np_per_m))
         self._blocks.append(blk)
         return self
-
+    #弹簧模型的建模
     # -------------------- adhesive helpers --------------------
     def add_adhesive_sheet(self,
                            ZL: float,

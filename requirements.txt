@@ -1,8 +1,8 @@
 # Multilayer_Model - Minimal Runtime Dependencies
-# Requires: Python >= 3.12
+# Requires: Python >= 3.12 (set in project metadata, not via pip requirements line)
 # Install: pip install -r requirements.txt
 
-python_requires>=3.12
+# python_requires is a packaging metadata field; do not list it as a requirement.
 
 numpy>=1.26
 pytest>=7.4
